@@ -1,0 +1,25 @@
+---
+id: 0
+name: Testnet deployment
+network: testnet
+stacks-node: "https://api.testnet.hiro.so"
+bitcoin-node: "http://blockstack:blockstacksystem@bitcoind.testnet.stacks.co:18332"
+plan:
+  batches:
+    - id: 0
+      transactions:
+        - contract-publish:
+            contract-name: basic-nft
+            expected-sender: SPR0426R5W2NAV7D7AVXZXFSDZPANYV1PX0W2C9Q
+            cost: 4574
+            path: contracts/basic-nft.clar
+            anchor-block-only: true
+            clarity-version: 3
+        - contract-publish:
+            contract-name: simple-marketplace
+            expected-sender: SPR0426R5W2NAV7D7AVXZXFSDZPANYV1PX0W2C9Q
+            cost: 7432
+            path: contracts/simple-marketplace.clar
+            anchor-block-only: true
+            clarity-version: 3
+      epoch: "3.1"
